@@ -201,19 +201,14 @@ class KnightsTourApp:
             return
 
         self._closed = self.closed_var.get()
-        try:
-            path, attempts = solve_tour(start, closed=self._closed)
-            if path is None:
-                self.status_label.config(fg="#DC2626")
-                self.status_var.set("Rute tidak ditemukan dalam batas percobaan.")
-                return
-
-            self._path = path
-            _, message = validate_tour(path, self._closed)
-        except NotImplementedError:
+        path, attempts = solve_tour(start, closed=self._closed)
+        if path is None:
             self.status_label.config(fg="#DC2626")
-            self.status_var.set("Fungsi pada solver.py belum diimplementasikan.")
+            self.status_var.set("Rute tidak ditemukan dalam batas percobaan.")
             return
+
+        self._path = path
+        _, message = validate_tour(path, self._closed)
 
         self.status_label.config(fg="#15803D")
         self.status_var.set(f"{message} (percobaan ke-{attempts}).")

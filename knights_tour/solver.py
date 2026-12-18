@@ -23,16 +23,9 @@ def pick_next_move(pos, visited):
     if not candidates:
         return None
 
-    minimum_degree = min(
-        count_onward_moves(candidate, visited)
-        for candidate in candidates
-    )
-
-    tied_moves = [
-        candidate
-        for candidate in candidates
-        if count_onward_moves(candidate, visited) == minimum_degree
-    ]
+    scored = [(c, count_onward_moves(c, visited)) for c in candidates]
+    minimum_degree = min(deg for _, deg in scored)
+    tied_moves = [c for c, deg in scored if deg == minimum_degree]
 
     return random.choice(tied_moves)
 
@@ -89,6 +82,8 @@ def validate_tour(path, closed):
         if not is_knight_move(path[-1], path[0]):
             return False, "Closed tour tidak kembali ke kotak awal"
         return True, "Closed tour valid"
+    if is_knight_move(path[-1], path[0]):
+        return False, "Open tour tidak boleh menyerang kotak awal"
     return True, "Open tour valid"
 
 
