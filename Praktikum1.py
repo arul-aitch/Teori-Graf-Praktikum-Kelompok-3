@@ -1,31 +1,30 @@
-"""Largest Monotonically Increasing Subsequence (strictly increasing)."""
+"""Largest Monotonically Increasing Subsequence."""
 
 
 def cari_lis(angka):
     """Mengembalikan satu LIS terpanjang dan indeks elemen pada input (0-based)."""
     n = len(angka)
+    if n == 0:
+        return [], []
+
+    # panjang[i] = panjang jalur terpanjang yang berakhir di indeks i
+    # lanjut[i]  = indeks berikutnya pada jalur tersebut
     panjang = [1] * n
-    sebelumnya = [-1] * n
+    lanjut = [-1] * n
 
-    panjang_maks = 1
-    akhir = 0
-
-    for i in range(n):
-        for j in range(i):
-            if angka[j] < angka[i] and panjang[j] + 1 > panjang[i]:
+    for i in range(n - 1, -1, -1):
+        for j in range(i + 1, n):
+            if angka[j] > angka[i] and panjang[j] + 1 > panjang[i]:
                 panjang[i] = panjang[j] + 1
-                sebelumnya[i] = j
+                lanjut[i] = j
 
-        if panjang[i] > panjang_maks:
-            panjang_maks = panjang[i]
-            akhir = i
+    awal = max(range(n), key=lambda i: panjang[i])
 
     indeks_hasil = []
-    while akhir != -1:
-        indeks_hasil.append(akhir)
-        akhir = sebelumnya[akhir]
+    while awal != -1:
+        indeks_hasil.append(awal)
+        awal = lanjut[awal]
 
-    indeks_hasil.reverse()
     hasil = [angka[i] for i in indeks_hasil]
     return hasil, indeks_hasil
 
@@ -36,6 +35,7 @@ def baca_bilangan(jumlah):
     while len(angka) < jumlah:
         sisa = jumlah - len(angka)
         teks = input(f"Masukkan {sisa} bilangan lagi: ")
+        teks = teks.replace(",", " ")
         bagian = teks.split()
 
         try:
