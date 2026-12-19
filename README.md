@@ -4,8 +4,7 @@ Dua program Python untuk menyelesaikan tugas praktikum pada materi **Tree** dan 
 
 ## Isi folder
 
-- `Praktikum1.py` — Largest Monotonically Increasing Subsequence.
-- `Praktikum2.py` — Knight's Tour pada papan catur 8×8 (versi CLI).
+- `lis.py` — Largest Monotonically Increasing Subsequence.
 - `knights_tour/` — Program GUI Knight's Tour 8×8 (Praktikum 2 versi GUI).
 
 ## Persiapan
@@ -17,7 +16,7 @@ Pastikan Python 3 sudah terpasang. Kedua program hanya menggunakan pustaka bawaa
 ### Alur penggunaan
 
 1. Buka terminal pada folder project.
-2. Jalankan `python Praktikum1.py`.
+2. Jalankan `python lis.py`.
 3. Masukkan jumlah elemen (1–1000).
 4. Masukkan bilangan bulat sesuai jumlah elemen. Bilangan dapat dipisahkan dengan spasi atau dimasukkan dalam beberapa baris.
 5. Program mencari dan menampilkan subsekuens menaik terpanjang.
@@ -81,7 +80,7 @@ Program menggunakan **Dynamic Programming**. Array `panjang` menyimpan panjang s
 
 ### Gambaran algoritma
 
-Program menggunakan **Warnsdorff's Rule**: dari posisi saat ini, kuda memeriksa seluruh kotak legal yang belum dikunjungi, menghitung jumlah langkah lanjutan (*degree*) masing-masing kandidat, lalu memilih kandidat dengan *degree* paling sedikit. Jika terjadi seri, kandidat dipilih secara acak dan percobaan diulang hingga memenuhi syarat Open atau Closed Tour lalu diverifikasi oleh `validate_tour`.
+Program menggunakan **Warnsdorff's Rule**: dari posisi saat ini, kuda memeriksa seluruh kotak legal yang belum dikunjungi, menghitung jumlah langkah lanjutan (_degree_) masing-masing kandidat, lalu memilih kandidat dengan _degree_ paling sedikit. Jika terjadi seri, kandidat dipilih secara acak dan percobaan diulang hingga memenuhi syarat Open atau Closed Tour lalu diverifikasi oleh `validate_tour`.
 
 ## Cara menjalankan program
 
