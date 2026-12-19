@@ -5,7 +5,8 @@ Dua program Python untuk menyelesaikan tugas praktikum pada materi **Tree** dan 
 ## Isi folder
 
 - `Praktikum1.py` — Largest Monotonically Increasing Subsequence.
-- `Praktikum2.py` — Knight's Tour pada papan catur 8×8.
+- `Praktikum2.py` — Knight's Tour pada papan catur 8×8 (versi CLI).
+- `knights_tour/` — Program GUI Knight's Tour 8×8 (Praktikum 2 versi GUI).
 
 ## Persiapan
 
@@ -55,36 +56,32 @@ Indeks pada input (mulai dari 1): 1 -> 4 -> 7 -> 8
 
 Program menggunakan **Dynamic Programming**. Array `panjang` menyimpan panjang subsekuens terbaik yang berakhir pada setiap posisi, sedangkan array `sebelumnya` menyimpan indeks elemen sebelumnya untuk menyusun kembali subsekuens. Kompleksitas waktunya adalah O(n²).
 
-## 2. Praktikum 2 — Knight's Tour
+## 2. Praktikum 2 — Knight's Tour (GUI 8×8)
 
 ### Alur penggunaan
 
 1. Buka terminal pada folder project.
-2. Jalankan `python Praktikum2.py`.
-3. Masukkan posisi awal kuda menggunakan koordinat A1 sampai H8, misalnya `D4`.
+2. Jalankan `python knights_tour/ui.py`.
+3. Pilih posisi awal kuda dengan **mengklik langsung kotak pada papan** atau **mengetik koordinat `A1`–`H8`** (contoh `D4`).
 4. Pilih jenis tour:
-    - `1` untuk **Open Tour**.
-    - `2` untuk **Closed Tour**.
-5. Program mencari rute dan menampilkan papan catur serta urutan koordinat kunjungan.
+    - **Open Tour** (perjalanan berhenti di sebarang kotak tanpa menyerang kotak awal).
+    - **Closed Tour** (kotak terakhir dapat menyerang kotak awal sehingga membentuk siklus).
+5. Klik **Tampilkan Langsung** untuk melihat hasil seketika, atau **Animasi Langkah** untuk melihat pergerakan kuda bertahap, lalu **Reset** untuk mengulang.
 
 ### Input
 
-- Posisi awal kuda (A1–H8).
-- Jenis tour (1 atau 2).
+- Posisi awal kuda (`A1`–`H8`, via klik papan atau kolom teks).
+- Jenis tour (`Open Tour` atau `Closed Tour`).
 
 ### Output
 
-- Status pencarian rute.
-- Papan catur 8×8 berisi nomor urutan kunjungan 01–64.
-- Urutan koordinat perjalanan kuda.
-
-**Open Tour:** kuda mengunjungi seluruh 64 kotak tepat satu kali. Kotak terakhir tidak menyerang kotak awal.
-
-**Closed Tour:** kuda mengunjungi seluruh 64 kotak tepat satu kali. Kotak terakhir dapat menyerang kotak awal sehingga perjalanan dapat ditutup.
+- Visualisasi papan catur 8×8 lengkap dengan garis rute terhubung, panah arah, titik awal (hijau), posisi akhir kuda (`♞`), serta nomor urutan langkah `1`–`64`. Pada **Closed Tour**, garis merah putus-putus menandai langkah penutup kembali ke kotak awal.
+- Status validasi tour beserta jumlah percobaan pencarian.
+- Daftar urutan koordinat perjalanan (`D4 -> ...`).
 
 ### Gambaran algoritma
 
-Program menggunakan **Warnsdorff's Rule**. Dari langkah kuda yang masih legal, program memprioritaskan kotak yang memiliki pilihan langkah lanjutan paling sedikit. Jika beberapa pilihan memiliki jumlah yang sama, program memilih salah satunya secara acak. Percobaan diulang apabila rute buntu atau tidak memenuhi jenis tour yang dipilih.
+Program menggunakan **Warnsdorff's Rule**: dari posisi saat ini, kuda memeriksa seluruh kotak legal yang belum dikunjungi, menghitung jumlah langkah lanjutan (*degree*) masing-masing kandidat, lalu memilih kandidat dengan *degree* paling sedikit. Jika terjadi seri, kandidat dipilih secara acak dan percobaan diulang hingga memenuhi syarat Open atau Closed Tour lalu diverifikasi oleh `validate_tour`.
 
 ## Cara menjalankan program
 
@@ -98,4 +95,8 @@ python Praktikum1.py
 python Praktikum2.py
 ```
 
-Pada beberapa sistem, perintah Python menggunakan `python3`, sehingga jalankan `python3 Praktikum1.py` atau `python3 Praktikum2.py`.
+```bash
+python knights_tour/ui.py
+```
+
+Pada beberapa sistem, perintah Python menggunakan `python3`, sehingga jalankan `python3 Praktikum1.py`, `python3 Praktikum2.py`, atau `python3 knights_tour/ui.py`.
